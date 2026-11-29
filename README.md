@@ -4,6 +4,7 @@ iPhone and iPad app that wraps the single-file **ZX Spectrum Mobile Tape & Image
 It works fully offline and needs no special permissions.
 
 The fork is used with [my repo](https://github.com/CSJ486/zx-spectrum-tape-image-editor)
+[Android Version](https://github.com/CSJ486/ZX-Spectrum-Maker-Android)
 
 ## What's included
 - The full web app, bundled as `ZXTapeLoader/index.html`
