@@ -84,6 +84,40 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build
 
+      # Appetize.io (and the Xcode simulator) only run SIMULATOR builds, not device IPAs.
+      # This builds a universal simulator app (arm64 + x86_64) and zips it for Appetize.
+      - name: Build Simulator app (for Appetize.io)
+        id: sim
+        continue-on-error: true
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -o pipefail
+          DT=$(cat deployment-target-used.txt)
+          BUILT=""
+          for ARCHS in "arm64 x86_64" "arm64"; do
+            echo "=== Simulator build, architectures: $ARCHS ==="
+            if xcodebuild \
+                -project ZXTapeLoader.xcodeproj \
+                -scheme ZXTapeLoader \
+                -configuration Debug \
+                -sdk iphonesimulator \
+                -derivedDataPath build-sim \
+                ARCHS="$ARCHS" ONLY_ACTIVE_ARCH=NO EXCLUDED_ARCHS="" \
+                IPHONEOS_DEPLOYMENT_TARGET=$DT \
+                CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+                build; then
+              BUILT="$ARCHS"
+              break
+            fi
+          done
+          test -n "$BUILT"
+          APP=build-sim/Build/Products/Debug-iphonesimulator/ZXTapeLoader.app
+          echo "Architectures in the binary:"; lipo -info "$APP/ZXTapeLoader"
+          echo "MinimumOSVersion: $(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist")"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" ZXTapeLoader-simulator.zip
+          echo "$BUILT" > simulator-archs.txt
+          ls -la ZXTapeLoader-simulator.zip
+
       - name: Package unsigned IPAs
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
@@ -104,8 +138,9 @@ jobs:
           path: |
             ${{ env.PROJECT_DIR }}/ZXTapeLoader-unsigned.ipa
             ${{ env.PROJECT_DIR }}/ZXTapeLoader-debug-unsigned.ipa
+            ${{ env.PROJECT_DIR }}/ZXTapeLoader-simulator.zip
             ${{ env.PROJECT_DIR }}/build-info.txt
-          if-no-files-found: error
+          if-no-files-found: warn
 
       # ---- GitHub Release -------------------------------------------------------------------
       # A Release is created when you either
@@ -128,6 +163,10 @@ jobs:
             cp "$PROJECT_DIR/ZXTapeLoader-debug-unsigned.ipa" "$RUNNER_TEMP/release-files/ZXTapeLoader-$TAG-debug-unsigned.ipa"
           fi
 
+          if [ -f "$PROJECT_DIR/ZXTapeLoader-simulator.zip" ]; then
+            cp "$PROJECT_DIR/ZXTapeLoader-simulator.zip" "$RUNNER_TEMP/release-files/ZXTapeLoader-$TAG-simulator-for-appetize.zip"
+          fi
+
           # Release notes: the matching section of CHANGELOG.md, or a short default text
           NOTES="$RUNNER_TEMP/release-notes.md"
           : > "$NOTES"
@@ -143,6 +182,7 @@ jobs:
             echo "**Downloads (iOS)**"
             echo "- \`ZXTapeLoader-$TAG-release-unsigned.ipa\` - Release build"
             echo "- \`ZXTapeLoader-$TAG-debug-unsigned.ipa\` - Debug build"
+            echo "- \`ZXTapeLoader-$TAG-simulator-for-appetize.zip\` - iOS Simulator build (upload this to Appetize.io or drag it into the Xcode simulator)"
             echo ""
             echo "Minimum iOS in this build: $MINIOS."
             echo "These IPAs are **unsigned**: install them with a tool that signs with your Apple ID (for example AltStore or Sideloadly), or sign them with an Apple Developer account."
@@ -159,8 +199,8 @@ jobs:
           body_path: ${{ runner.temp }}/release-notes.md
           files: ${{ runner.temp }}/release-files/*
 
-      - name: Fail the job if the Debug build failed
-        if: steps.debug.outcome == 'failure'
+      - name: Fail the job if the Debug or Simulator build failed
+        if: steps.debug.outcome == 'failure' || steps.sim.outcome == 'failure'
         run: |
-          echo "::error::The Debug build failed (the Release IPA was still built). See the 'Build Debug (unsigned)' step."
+          echo "::error::The Debug or Simulator build failed (the Release IPA was still built). Check the 'Build Debug' / 'Build Simulator app' steps."
           exit 1
