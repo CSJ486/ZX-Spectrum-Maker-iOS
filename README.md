@@ -3,6 +3,8 @@
 iPhone and iPad app that wraps the single-file **ZX Spectrum Mobile Tape & Image Loader / ASM Converter v1.5.2.9** web app in a `WKWebView`.
 It works fully offline and needs no special permissions.
 
+The fork is used with [my repo](https://github.com/CSJ486/zx-spectrum-tape-image-editor)
+
 ## What's included
 - The full web app, bundled as `ZXTapeLoader/index.html`
 - Your app icon (`Assets.xcassets/AppIcon`) and splash image (`Assets.xcassets/Splash` + `LaunchScreen.storyboard`); the splash also fades out inside the app after the page loads
