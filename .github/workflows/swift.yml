@@ -25,8 +25,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Show Xcode
-        run: xcodebuild -version
+      # Apple: apps built with the iOS 27.1 SDK (Xcode 27.1+) use the full iPhone Duo inner display.
+      # Older SDKs run letterboxed. So pick the newest stable Xcode installed on the runner.
+      - name: Use the newest installed Xcode
+        run: |
+          NEWEST=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+          if [ -z "$NEWEST" ]; then NEWEST=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1); fi
+          if [ -n "$NEWEST" ]; then sudo xcode-select -s "$NEWEST/Contents/Developer"; fi
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i "iOS" || true
 
       # Finds the Xcode project even if the files were uploaded inside a sub-folder
       - name: Find Xcode project
