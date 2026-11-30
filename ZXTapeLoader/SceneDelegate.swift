@@ -17,4 +17,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
     }
+
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        // Safety net: make sure the window is visible again after the fold/unfold or app switch
+        window?.makeKeyAndVisible()
+    }
 }

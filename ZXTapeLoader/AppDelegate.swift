@@ -25,4 +25,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         return true
     }
+
+    // Tells UIKit directly which class creates the window, so it does not depend on the class name in Info.plist.
+    // (If no scene delegate is found, iOS shows a black screen with only the status bar.)
+    @available(iOS 13.0, *)
+    func application(_ application: UIApplication,
+                     configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let configuration = UISceneConfiguration(name: "Default Configuration",
+                                                 sessionRole: connectingSceneSession.role)
+        configuration.delegateClass = SceneDelegate.self
+        return configuration
+    }
 }
