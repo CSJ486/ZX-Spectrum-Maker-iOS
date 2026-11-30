@@ -31,6 +31,27 @@ Apple has no "target SDK" setting like Android. Your app is *built against* the 
 
 iOS apps are `.ipa` files, not `.apk` (that is Android). The IPA from GitHub is **unsigned**: Apple only lets signed apps run, so install it with a tool that signs it with your Apple ID, such as AltStore or Sideloadly, or sign it with a paid Apple Developer account for TestFlight / App Store.
 
+## iPhone Duo (foldable) support
+The app follows Apple's iPhone Duo guidance:
+- **Scene-based window** (`SceneDelegate`) instead of a fixed screen-sized window, so the app resizes when the phone is closed, opened or partly folded, and in Split View. iOS 12 and earlier still use the classic window.
+- **No `UIScreen.main` sizing** and no device-orientation logic. The web view is pinned to the safe-area guide, so camera, hinge and status-bar insets (which can differ per side) are respected.
+- **All orientations** are enabled, and `UIRequiresFullScreen` is not set, as required for multitasking and resizing.
+- **Responsive page:** when the window is wide (about 760 pt or more, such as the inner display, iPad or a landscape phone) the page shows the Spectrum screen on the left and the controls on the right. On narrow windows (outer display, normal iPhones) it stays a single column.
+
+To get the full edge-to-edge layout Apple requires building with **Xcode 27.1 / the iOS 27.1 SDK**; older SDKs run letterboxed in the middle of the inner display. The GitHub workflow picks the newest stable Xcode on the runner and prints it in the log. Test locally with the **iPhone Duo simulator in Xcode 27.1 (Device Hub)** in closed, open and half-folded poses.
+
+Not used (iOS 27.1-only APIs, so they can't be compiled with older Xcode): `ArrangementView`, `UIHingeInteraction` and reserved regions. They can be added later behind availability checks if you want hinge-aware layouts.
+
+## Testing in Appetize.io or the Xcode simulator
+Appetize only runs **iOS Simulator builds**, never device IPAs. Upload **`ZXTapeLoader-simulator.zip`** (artifact of the workflow, or attached to the Release). It is a universal build (arm64 + x86_64) so it works on every Appetize device model. If a device is still shown as "Unsupported by app", open the workflow log step *Build Simulator app* and check the printed `MinimumOSVersion` and architectures.
+
+## GitHub Release (download page with the IPAs)
+The workflow builds a **Release** and a **Debug** IPA (both unsigned) and can publish them in a GitHub **Release**, with the matching section of `CHANGELOG.md` as the notes. Two ways:
+- **By hand:** Actions tab > *Build iOS app (unsigned IPA)* > **Run workflow**, type a tag such as `v1.5.2.9` and run it.
+- **By tag:** `git tag v1.5.2.9 && git push origin v1.5.2.9`
+
+Use a new tag for every version. If the Release step reports a permissions error, set *Settings > Actions > General > Workflow permissions* to **Read and write**.
+
 ## Build in Xcode (Mac)
 1. Open `ZXTapeLoader.xcodeproj`.
 2. Select the **ZXTapeLoader** target > Signing & Capabilities, choose your Team, and change the Bundle Identifier from `com.zxtape.loader` to your own.
@@ -42,3 +63,8 @@ Replace `ZXTapeLoader/index.html` with a newer build (keep the name). Raise `MAR
 ## Notes
 - The app uses the classic `AppDelegate` lifecycle because iOS 11 has no scenes. Newer iOS versions may print a console notice about adopting scenes; the app still runs.
 - Liquid Glass code is wrapped in `#if compiler(>=6.2)`, so older Xcode versions skip it and still build.
+
+## License and trademarks
+The source code is released under the [MIT License](LICENSE).
+
+"Sinclair" and "ZX Spectrum" are trademarks of their respective owners. This project is an unofficial fan-made tool and is not affiliated with or endorsed by them. The icon and splash artwork that uses those names and the rainbow stripes are **not** covered by the MIT License.
