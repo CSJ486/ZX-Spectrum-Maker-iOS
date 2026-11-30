@@ -5,6 +5,8 @@ import WebKit
 /// - Works offline from the app bundle.
 /// - Blob / data downloads (.TAP, .TZX, .WAV, .BAS, listings) are saved to the app's Documents folder
 ///   (visible in the Files app) and offered through the share sheet.
+/// - Resizes with the window (iPhone Duo poses, Split View, iPad): the web view is pinned to the safe-area guide
+///   and the page itself switches to a two-column layout when the window is wide.
 /// - Targets iOS 11+; Liquid Glass is used for the toast only on iOS 26+ when built with Xcode 26.
 final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
 
@@ -96,6 +98,9 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate
     }
 
     override var preferredStatusBarStyle: UIStatusBarStyle { return .default }
+
+    // Foldables and multitasking need every orientation; the layout follows the window size, not the device orientation
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { return .all }
 
     private func hideSplash() {
         if splashHidden { return }

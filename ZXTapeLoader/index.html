@@ -393,6 +393,23 @@
     .log-msg { flex: 1; word-break: break-word; }
     .log-line { flex: none; color: var(--accent-color); cursor: pointer; text-decoration: underline; background: none; border: none; font: inherit; }
     .asm-log-empty { padding: 14px; text-align: center; color: var(--muted-text); font-size: 0.78rem; }
+
+    /* ---- Wide windows (foldable inner display, tablets, landscape): screen on the left, controls on the right ---- */
+    @media (min-width: 760px) {
+      header, .main-container { max-width: 1180px; }
+      .main-container {
+        display: grid;
+        grid-template-columns: minmax(320px, 5fr) 7fr;
+        column-gap: 20px;
+        row-gap: 16px;
+        align-items: start;
+      }
+      .main-container > :first-child { grid-column: 1; grid-row: 1 / span 2; }
+      .main-container > :not(:first-child) { grid-column: 2; min-width: 0; }
+    }
+    @media (min-width: 760px) and (min-height: 560px) {
+      .main-container > :first-child { position: sticky; top: 92px; }
+    }
   </style>
 </head>
 <body>

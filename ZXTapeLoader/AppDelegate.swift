@@ -4,6 +4,7 @@ import AVFoundation
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
+    /// Only used on iOS 12 and earlier. On iOS 13+ the window is created by SceneDelegate.
     var window: UIWindow?
 
     func application(_ application: UIApplication,
@@ -12,11 +13,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         try? AVAudioSession.sharedInstance().setCategory(.playback)
         try? AVAudioSession.sharedInstance().setActive(true)
 
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        window.backgroundColor = .white
-        window.rootViewController = ViewController()
-        window.makeKeyAndVisible()
-        self.window = window
+        if #available(iOS 13.0, *) {
+            // Window comes from SceneDelegate (see UIApplicationSceneManifest in Info.plist)
+        } else {
+            // iOS 11-12 have no scenes and no foldable devices, so a fixed screen-sized window is fine here
+            let window = UIWindow(frame: UIScreen.main.bounds)
+            window.backgroundColor = .white
+            window.rootViewController = ViewController()
+            window.makeKeyAndVisible()
+            self.window = window
+        }
         return true
     }
 }
