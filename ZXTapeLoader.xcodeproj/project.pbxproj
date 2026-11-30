@@ -12,6 +12,8 @@
 		A10000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* Assets.xcassets */; };
 		A10000000000000000000004 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* LaunchScreen.storyboard */; };
 		A10000000000000000000005 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* index.html */; };
+		A10000000000000000000006 /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* fonts */; };
+		A10000000000000000000007 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* SceneDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -22,6 +24,8 @@
 		A20000000000000000000005 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
 		A20000000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A20000000000000000000007 /* ZXTapeLoader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZXTapeLoader.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A20000000000000000000008 /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; path = fonts; sourceTree = "<group>"; };
+		A20000000000000000000009 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,8 +51,10 @@
 			isa = PBXGroup;
 			children = (
 				A20000000000000000000001 /* AppDelegate.swift */,
+				A20000000000000000000009 /* SceneDelegate.swift */,
 				A20000000000000000000002 /* ViewController.swift */,
 				A20000000000000000000005 /* index.html */,
+				A20000000000000000000008 /* fonts */,
 				A20000000000000000000003 /* Assets.xcassets */,
 				A20000000000000000000004 /* LaunchScreen.storyboard */,
 				A20000000000000000000006 /* Info.plist */,
@@ -124,6 +130,7 @@
 				A10000000000000000000004 /* LaunchScreen.storyboard in Resources */,
 				A10000000000000000000003 /* Assets.xcassets in Resources */,
 				A10000000000000000000005 /* index.html in Resources */,
+				A10000000000000000000006 /* fonts in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -135,6 +142,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000001 /* AppDelegate.swift in Sources */,
+				A10000000000000000000007 /* SceneDelegate.swift in Sources */,
 				A10000000000000000000002 /* ViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
