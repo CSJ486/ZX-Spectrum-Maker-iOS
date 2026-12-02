@@ -31,7 +31,7 @@ Apple has no "target SDK" setting like Android. Your app is *built against* the 
 
 iOS apps are `.ipa` files, not `.apk` (that is Android). The IPA from GitHub is **unsigned**: Apple only lets signed apps run, so install it with a tool that signs it with your Apple ID, such as AltStore or Sideloadly, or sign it with a paid Apple Developer account for TestFlight / App Store.
 
-## iPhone Duo (foldable) support
+## iPhone Duo (foldable) support (**Coming Soon**)
 The app follows Apple's iPhone Duo guidance:
 - **Scene-based window** (`SceneDelegate`) instead of a fixed screen-sized window, so the app resizes when the phone is closed, opened or partly folded, and in Split View. iOS 12 and earlier still use the classic window.
 - **No `UIScreen.main` sizing** and no device-orientation logic. The web view is pinned to the safe-area guide, so camera, hinge and status-bar insets (which can differ per side) are respected.
